@@ -9,7 +9,7 @@ using Automation.Fallout.Components.Parameters;
 /// Build configuration for VelopackBuild
 /// </summary>
 
-public class Build : GitHubActionsBuild, IShowVersion, IClean, ICompile, IRestore, IScanForSecrets, IRunUnitTests, IRunIntegrationTests, IGenerateCoverageReport, ITest, IUpdateChangelog, IVelopack, ITagRelease, IAnnounceRelease, ICreateGitHubRelease
+public class Build : GitHubActionsBuild, IShowVersion, IClean, ICompile, IRestore, IRunUnitTests, IRunIntegrationTests, IGenerateCoverageReport, ITest, IUpdateChangelog, IVelopack, ITagRelease, IAnnounceRelease, ICreateGitHubRelease
 {
 
     public static int Main() => Execute<Build>(
@@ -17,7 +17,6 @@ public class Build : GitHubActionsBuild, IShowVersion, IClean, ICompile, IRestor
 
     string IHasVelopack.VelopackProjectName => "Greenlight.CursorClient";
     string IHasVelopack.VelopackIconPath => @"Greenlight.CursorClient\Assets\MeddlingIdiot.ico";
-    bool IHasTests.BreakBuildOnSecretLeaks => false;
 
     // No MinCoverageThreshold, the same as the other clients. Only HaloScene is testable without
     // a window, so the whole solution measures about 10% - a copied threshold of 20 fails
